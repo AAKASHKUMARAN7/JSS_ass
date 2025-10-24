@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Alien Immigration Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500&family=Orbitron:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg1:#0c0f22; --bg2:#01030a;
+    --accent:#3f5b88; --text:#e3e8f7;
+    --muted:#9fb1cf; --error:#ff6666;
+  }
+  body {
+    margin:0;font-family:'Rajdhani',sans-serif;color:var(--text);
+    background:radial-gradient(ellipse at top,var(--bg1),var(--bg2) 80%);
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;
+     background:url('https://imageio.forbes.com/specials-images/imageserve/67b3522f347ee88cd1e906d5/UFO-Watchtower--Hoover--Colorado--USA-/0x0.jpg?height=475&width=711&fit=bounds');
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 50%;
+  }
+  @keyframes drift{from{background-position:0 0;}to{background-position:2000px 2000px;}}
+  h1,h2{text-align:center;font-family:'Orbitron',sans-serif;letter-spacing:1px;}
+  h1{margin-top:40px;font-size:2.3rem;color:#cfd6f8;text-shadow:0 0 10px #1a2745;}
+  .page{display:none;position:relative;z-index:1;}
+  form{
+    background:rgba(12,18,38,.9);border:1px solid #3b4b63;border-radius:12px;
+    box-shadow:0 0 25px rgba(70,90,120,.3);max-width:500px;margin:30px auto;
+    padding:30px 40px;backdrop-filter:blur(6px);
+  }
+  input,select{
+    width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #5a6c88;
+    background:#0e1324;color:#cdd7f4;font-size:1rem;outline:none;transition:.3s;
+  }
+  input:focus,select:focus{border-color:#7fa4ff;box-shadow:0 0 8px #2a3f6e;}
+  button{
+    width:100%;padding:12px;margin-top:18px;border:none;border-radius:8px;
+    background:#1f3b64;color:#e8eefc;font-size:1rem;font-weight:600;letter-spacing:1px;
+    cursor:pointer;transition:.3s;
+  }
+  button:hover{background:#2a528f;box-shadow:0 0 10px #3c5a88;}
+  .error-msg{color:var(--error);font-size:0.85rem;margin-top:-4px;margin-bottom:6px;text-align:left;}
+  #result{text-align:center;margin-top:10px;font-size:.95rem;color:var(--muted);}
+  .passCard{
+    background:linear-gradient(135deg,#0b1325,#1a2133);
+    border:1px solid #405472;border-radius:16px;max-width:650px;
+    margin:30px auto;padding:30px;box-shadow:0 0 25px rgba(60,90,130,.4);
+  }
+  .detail{text-align:left;margin:8px 0;font-size:1rem;}
+  .holo{margin-top:20px;color:#9ab4ff;font-family:'Orbitron',sans-serif;
+    letter-spacing:3px;font-size:1.1rem;text-shadow:0 0 10px #5878d3,0 0 30px #2343a8;}
+  .note{color:#96a7c9;font-size:.9rem;margin-top:15px;}
+  ul{color:#d8e0f3;text-align:left;max-width:600px;margin:20px auto;}
+  li{margin:8px 0;}
+  .deptHead{text-align:center;font-family:'Orbitron',sans-serif;color:#b0c4de;
+    margin-bottom:15px;text-shadow:0 0 8px #2c3e50;}
+</style>
+</head>
+<body>
+
+<!-- ========== PAGE 1 : LOGIN / REGISTRATION ========== -->
+<section id="page1" class="page" style="display:block;">
+  <h1>Department of Alien Immigration & Entry Management</h1>
+  <form id="loginForm">
+    <h2>Visitor Access Portal</h2>
+    <input type="text" id="alienLogin" placeholder="Alien ID (e.g., ZOR-XY_9999@UFO)" required>
+    <div id="idError" class="error-msg"></div>
+    <input type="password" id="password" placeholder="Password (8 + chars with symbol & number)" required>
+    <div id="passError" class="error-msg"></div>
+    <button type="button" onclick="authenticate()">Sign In</button>
+    <p id="result1"></p>
+    <hr style="margin:20px 0;border-color:#2a3f6e;">
+    <h3>New Registration</h3>
+    <button type="button" id="registerBtn" disabled onclick="registerUser()">Register New Alien ID</button>
+  </form>
+</section>
+
+<!-- ========== PAGE 2 : IMMIGRATION FORM ========== -->
+<section id="page2" class="page">
+  <h1>Alien Immigration Form</h1>
+  <form id="entryForm">
+    <input type="text" id="planet" placeholder="Planet Name" required>
+    <div id="planetError" class="error-msg"></div>
+
+    <input type="number" id="antenna" placeholder="Antenna Count" required>
+    <div id="antennaError" class="error-msg"></div>
+
+    <input type="text" id="phrase" placeholder="Favorite Human Phrase" required>
+    <div id="phraseError" class="error-msg"></div>
+
+    <input type="date" id="landing" required>
+    <div id="landingError" class="error-msg"></div>
+
+    <select id="species">
+      <option value="">Select Species Type</option>
+      <option>Humanoid</option><option>Reptilian</option>
+      <option>Energy Being</option><option>Mechanical</option>
+      <option>Aquatic</option>
+    </select>
+
+    <input type="text" id="city" placeholder="Preferred Earth City" required>
+    <input type="text" id="energy" placeholder="Primary Energy Source (Solar, Quantum …)" required>
+    <input type="text" id="emergency" placeholder="Emergency Contact Code" required>
+
+    <button type="button" onclick="generatePass()">Submit Immigration Request</button>
+    <p id="result2"></p>
+  </form>
+</section>
+
+<!-- ========== PAGE 3 : ENTRY PASS ========== -->
+<section id="page3" class="page">
+  <div class="deptHead">Issued by Department of Alien Immigration and Entry Management (DAIEM)</div>
+  <div class="passCard" id="passCard"></div>
+  <h3 style="text-align:center;margin-top:30px;">Do’s and Don’ts on Earth</h3>
+  <ul>
+    <li>Respect Earth’s laws and biodiversity.</li>
+    <li>Do not alter human infrastructure or satellites.</li>
+    <li>Use only authorized teleport zones.</li>
+    <li>Maintain low visibility around humans.</li>
+    <li>Renew your permit before expiry.</li>
+  </ul>
+</section>
+
+<script>
+  // ---------- PAGE SWITCH ----------
+  function showPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+    document.getElementById(id).style.display='block';
+  }
+
+  // ---------- LOGIN / REGISTRATION VALIDATION ----------
+  const alienLogin=document.getElementById('alienLogin');
+  const password=document.getElementById('password');
+  const idError=document.getElementById('idError');
+  const passError=document.getElementById('passError');
+  const regButton=document.getElementById('registerBtn');
+
+  alienLogin.addEventListener('input',validateInputs);
+  password.addEventListener('input',validateInputs);
+
+  function validateInputs(){
+    const idPattern=/^ZOR-[A-Z]{2}_[0-9]{4}@UFO$/;
+    const passPattern=/^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/;
+    let valid=true;
+    if(!idPattern.test(alienLogin.value)){
+      idError.textContent="Alien ID must match ZOR-XY_9999@UFO format.";
+      valid=false;
+    } else idError.textContent="";
+    if(!passPattern.test(password.value)){
+      passError.textContent="Password needs letters, numbers & symbols (min 8 chars).";
+      valid=false;
+    } else passError.textContent="";
+    regButton.disabled=!valid;
+  }
+
+  function registerUser(){
+    localStorage.setItem("alienID",alienLogin.value.trim());
+    localStorage.setItem("alienPass",password.value.trim());
+    alert("Registration complete. You can now log in with your Alien ID.");
+  }
+
+  function authenticate(){
+    const storedID=localStorage.getItem("alienID");
+    const storedPass=localStorage.getItem("alienPass");
+    const result=document.getElementById("result1");
+    if(alienLogin.value.trim()===storedID && password.value.trim()===storedPass){
+      result.innerHTML="Access granted.";
+      showPage("page2");
+    }else{
+      result.innerHTML="Invalid Alien ID or Password. Please register first.";
+    }
+  }
+
+  // ---------- FORM VALIDATION FOR IMMIGRATION ----------
+  function generatePass(){
+    const planet=document.getElementById("planet").value.trim();
+    const antenna=document.getElementById("antenna").value.trim();
+    const phrase=document.getElementById("phrase").value.trim();
+    const landing=document.getElementById("landing").value;
+    const species=document.getElementById("species").value;
+    const city=document.getElementById("city").value.trim();
+    const energy=document.getElementById("energy").value.trim();
+    const emergency=document.getElementById("emergency").value.trim();
+
+    const today=new Date().toISOString().split("T")[0];
+    let valid=true;
+
+    // Planet Name – must have vowel + digit
+    const planetRegex=/(?=.*[aeiouAEIOU])(?=.*\d).+/;
+    if(!planetRegex.test(planet)){
+      document.getElementById("planetError").textContent="Planet name must contain a vowel and a digit.";
+      valid=false;
+    }else document.getElementById("planetError").textContent="";
+
+    // Antenna Count – even
+    if(antenna===""||antenna%2!==0){
+      document.getElementById("antennaError").textContent="Antenna count must be even.";
+      valid=false;
+    }else document.getElementById("antennaError").textContent="";
+
+    // Phrase – emoji or punctuation
+    const phraseRegex=/[\p{Emoji_Presentation}\p{P}]/u;
+    if(!phraseRegex.test(phrase)){
+      document.getElementById("phraseError").textContent="Phrase must include an emoji or punctuation.";
+      valid=false;
+    }else document.getElementById("phraseError").textContent="";
+
+    // Landing Date – not past
+    if(landing===""||landing<today){
+      document.getElementById("landingError").textContent="Landing date cannot be in the past.";
+      valid=false;
+    }else document.getElementById("landingError").textContent="";
+
+    if(!valid){
+      document.getElementById("result2").textContent="Please fix the highlighted errors.";
+      return;
+    }
+
+    // Generate Pass
+    const passID="EARTH-"+Math.floor(100000+Math.random()*900000);
+    const expiry=new Date(landing);expiry.setMonth(expiry.getMonth()+6);
+    const alienID=localStorage.getItem("alienID")||alienLogin.value.trim();
+
+    const passHTML=`
+      <h2>Alien Immigration Entry Pass</h2>
+      <div class="detail"><strong>Alien ID:</strong> ${alienID}</div>
+      <div class="detail"><strong>Planet Name:</strong> ${planet}</div>
+      <div class="detail"><strong>Species Type:</strong> ${species}</div>
+      <div class="detail"><strong>Antenna Count:</strong> ${antenna}</div>
+      <div class="detail"><strong>Favorite Phrase:</strong> ${phrase}</div>
+      <div class="detail"><strong>Preferred City:</strong> ${city}</div>
+      <div class="detail"><strong>Energy Source:</strong> ${energy}</div>
+      <div class="detail"><strong>Emergency Code:</strong> ${emergency}</div>
+      <div class="detail"><strong>Landing Date:</strong> ${new Date(landing).toDateString()}</div>
+      <div class="detail"><strong>Permit Expiry:</strong> ${expiry.toDateString()}</div>
+      <div class="holo">PASS ID: ${passID}</div>
+      <div class="note">Issued by DAIEM Central Registry. Renew before expiry to extend stay.</div>
+    `;
+    document.getElementById("passCard").innerHTML=passHTML;
+    showPage("page3");
+  }
+</script>
+</body>
+</html>
